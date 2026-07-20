@@ -1,0 +1,59 @@
+
+> factoryvision-ai@0.1.0 dev
+> next dev
+
+⚠ Port 3000 is in use by an unknown process, using available port 3001 instead.
+▲ Next.js 16.2.10 (Turbopack)
+- Local:         http://localhost:3001
+- Network:       http://10.95.67.35:3001
+✓ Ready in 411ms
+
+ GET /live-monitoring 200 in 2.3s (next.js: 2.1s, application-code: 167ms)
+ GET /settings 200 in 377ms (next.js: 337ms, application-code: 39ms)
+ GET /dashboard 200 in 360ms (next.js: 337ms, application-code: 23ms)
+ GET /live-monitoring 200 in 20ms (next.js: 4ms, application-code: 16ms)
+ GET / 307 in 445ms (next.js: 351ms, application-code: 95ms)
+ GET /dashboard 200 in 51ms (next.js: 1885µs, application-code: 49ms)
+ GET /live-monitoring 200 in 20ms (next.js: 3ms, application-code: 17ms)
+ GET /dashboard 200 in 38ms (next.js: 3ms, application-code: 34ms)
+ GET /live-monitoring 200 in 19ms (next.js: 4ms, application-code: 15ms)
+ GET /incidents 200 in 364ms (next.js: 342ms, application-code: 22ms)
+[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'toUpperCase')
+    at <unknown> (app/incidents/page.tsx:75:39)
+    at Array.map (<anonymous>)
+    at IncidentsPage (app/incidents/page.tsx:64:27)
+  73 |                         'bg-blue-500/20 text-blue-400'
+  74 |                       }`}>
+> 75 |                         {inc.severity.toUpperCase()}
+     |                                       ^
+  76 |                       </span>
+  77 |                     </td>
+  78 |                     <td className="px-6 py-4">
+ GET /analytics 200 in 352ms (next.js: 290ms, application-code: 62ms)
+ GET /reports 200 in 276ms (next.js: 259ms, application-code: 17ms)
+ GET /settings 200 in 20ms (next.js: 2ms, application-code: 17ms)
+ GET /live-monitoring 200 in 31ms (next.js: 4ms, application-code: 26ms)
+[browser] Fetch error for http://127.0.0.1:8000/api/detection/upload: Error: API Error: Internal Server Error
+    at request (lib/api.ts:14:13)
+    at async analyzeFrame (components/industrial/WebcamPanel.tsx:107:20)
+  12 |     });
+  13 |     if (!response.ok) {
+> 14 |       throw new Error(`API Error: ${response.statusText}`);
+     |             ^
+  15 |     }
+  16 |     return response.json();
+  17 |   } catch (error) { (lib/api.ts:18:13)
+[browser] Analysis error: Error: API Error: Internal Server Error
+    at request (lib/api.ts:14:13)
+    at async analyzeFrame (components/industrial/WebcamPanel.tsx:107:20)
+  12 |     });
+  13 |     if (!response.ok) {
+> 14 |       throw new Error(`API Error: ${response.statusText}`);
+     |             ^
+  15 |     }
+  16 |     return response.json();
+  17 |   } catch (error) { (components/industrial/WebcamPanel.tsx:111:15)
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+✓ Compiled in 98ms
+ GET /incidents 200 in 47ms (next.js: 5ms, application-code: 42ms)
+ GET /incidents 200 in 23ms (next.js: 4ms, application-code: 19ms)
