@@ -14,6 +14,8 @@ export function WebcamPanel() {
   const [inferenceTime, setInferenceTime] = useState(0);
   const [activeImage, setActiveImage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [lastIncident, setLastIncident] = useState<{ image_path: string, type: string, confidence: number, timestamp: string } | null>(null);
+  const [currentCompliance, setCurrentCompliance] = useState<any>(null);
   const [permissionState, setPermissionState] = useState<"prompt" | "granted" | "denied">("prompt");
 
   const loopRef = useRef<number | null>(null);
@@ -106,7 +108,17 @@ export function WebcamPanel() {
     try {
       const data = await uploadImage(blob);
       setDetections(data.detections);
+      setCurrentCompliance(data.compliance);
       drawDetections(data.detections, originalWidth, originalHeight);
+      
+      if (data.compliance?.incident_created && data.compliance.image_path) {
+        setLastIncident({
+          image_path: data.compliance.image_path,
+          type: data.compliance.missing_ppe,
+          confidence: data.detections.length > 0 ? Math.max(...data.detections.map((d: any) => d.confidence)) : 0.0,
+          timestamp: new Date().toLocaleString()
+        });
+      }
     } catch (err) {
       console.error("Analysis error:", err);
     } finally {
@@ -294,9 +306,26 @@ export function WebcamPanel() {
           </div>
 
           <div className="flex flex-col gap-4">
+            {lastIncident && (
+              <div className="flex flex-col gap-3 rounded-2xl border border-rose-500/50 bg-rose-500/10 p-4 animate-in fade-in slide-in-from-top-4">
+                <div className="flex items-center gap-2 text-rose-400">
+                  <AlertTriangle className="h-5 w-5" />
+                  <h3 className="font-bold">Incident Created</h3>
+                </div>
+                <div className="flex gap-4">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`http://127.0.0.1:8000${lastIncident.image_path}`} alt="Violation" className="h-20 w-20 rounded-lg object-cover border border-rose-500/30" />
+                  <div className="flex flex-col gap-1 text-sm text-slate-300">
+                    <p><span className="text-slate-400">Violation:</span> <span className="capitalize">{lastIncident.type}</span></p>
+                    <p><span className="text-slate-400">Confidence:</span> {(lastIncident.confidence * 100).toFixed(1)}%</p>
+                    <p><span className="text-slate-400">Time:</span> {lastIncident.timestamp}</p>
+                  </div>
+                </div>
+              </div>
+            )}
             <div className="flex-1 rounded-2xl border border-white/10 bg-white/5 p-4">
               <h3 className="mb-3 text-sm font-semibold text-slate-300">Current Detections</h3>
-              <div className="space-y-2 max-h-[420px] overflow-y-auto pr-2">
+              <div className="space-y-2 max-h-[200px] overflow-y-auto pr-2">
                 {detections.length === 0 ? (
                   <p className="text-xs text-slate-500">No objects detected.</p>
                 ) : (
@@ -311,6 +340,30 @@ export function WebcamPanel() {
                 )}
               </div>
             </div>
+            
+            {currentCompliance && (
+              <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
+                <h3 className="mb-3 text-sm font-semibold text-slate-300">Frame Analytics</h3>
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-slate-400">Compliance Score:</span>
+                    <span className={`text-sm font-bold ${currentCompliance.compliance_score > 80 ? 'text-emerald-400' : 'text-rose-400'}`}>
+                      {currentCompliance.compliance_score}%
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-slate-400">Risk Level:</span>
+                    <span className={`text-sm font-bold uppercase ${currentCompliance.risk_level === 'critical' ? 'text-rose-500' : currentCompliance.risk_level === 'high' ? 'text-orange-500' : 'text-emerald-400'}`}>
+                      {currentCompliance.risk_level}
+                    </span>
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <span className="text-sm text-slate-400">Missing PPE:</span>
+                    <span className="text-sm text-slate-200 capitalize">{currentCompliance.missing_ppe}</span>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>

@@ -35,13 +35,15 @@ export interface DashboardSummary {
 export interface Incident {
   id?: number;
   timestamp?: string;
-  type?: string;
-  severity?: string | null;
-  location?: string;
+  worker_id?: string;
+  missing_ppe?: string;
+  confidence?: number;
   status?: string | null;
-  description?: string;
+  compliance_score?: number | null;
   risk_level?: string | null;
-  class_name?: string | null;
+  recommendation?: string | null;
+  image_path?: string | null;
+  camera_id?: string | null;
 }
 
 export interface DetectionHealth {
@@ -65,6 +67,8 @@ export interface DetectionResponse {
     compliance_score: number;
     risk_level: string;
     recommendation: string;
+    image_path?: string;
+    incident_created?: boolean;
   };
 }
 

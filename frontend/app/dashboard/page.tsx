@@ -9,10 +9,17 @@ export default function DashboardPage() {
 
   useEffect(() => {
     let active = true;
-    getDashboardSummary().then((data) => {
-      if (active) setSummary(data);
-    });
-    return () => { active = false; };
+    const fetchSummary = () => {
+      getDashboardSummary().then((data) => {
+        if (active) setSummary(data);
+      });
+    };
+    fetchSummary();
+    const interval = setInterval(fetchSummary, 5000);
+    return () => { 
+      active = false; 
+      clearInterval(interval); 
+    };
   }, []);
 
   return (

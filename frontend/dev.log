@@ -57,3 +57,60 @@
 ✓ Compiled in 98ms
  GET /incidents 200 in 47ms (next.js: 5ms, application-code: 42ms)
  GET /incidents 200 in 23ms (next.js: 4ms, application-code: 19ms)
+✓ Compiled in 33ms
+ GET /incidents 200 in 57ms (next.js: 3ms, application-code: 54ms)
+ GET /incidents 200 in 91ms (next.js: 9ms, application-code: 82ms)
+ GET /live-monitoring 200 in 43ms (next.js: 7ms, application-code: 36ms)
+ GET /live-monitoring 200 in 46ms (next.js: 4ms, application-code: 43ms)
+ GET /live-monitoring 200 in 56ms (next.js: 2ms, application-code: 54ms)
+ GET /live-monitoring 200 in 67ms (next.js: 4ms, application-code: 63ms)
+✓ Compiled in 72ms
+✓ Compiled in 66ms
+ GET / 307 in 238ms (next.js: 24ms, application-code: 214ms)
+ GET /dashboard 200 in 103ms (next.js: 14ms, application-code: 88ms)
+ GET /live-monitoring 200 in 46ms (next.js: 17ms, application-code: 29ms)
+ GET /incidents 200 in 41ms (next.js: 12ms, application-code: 30ms)
+ GET /analytics 200 in 43ms (next.js: 12ms, application-code: 32ms)
+ GET /reports 200 in 43ms (next.js: 8ms, application-code: 34ms)
+ GET /settings 200 in 34ms (next.js: 6ms, application-code: 28ms)
+ GET /dashboard 200 in 36ms (next.js: 6ms, application-code: 30ms)
+ GET /live-monitoring 200 in 34ms (next.js: 7ms, application-code: 27ms)
+ GET /dashboard 200 in 26ms (next.js: 5ms, application-code: 21ms)
+ GET /live-monitoring 200 in 27ms (next.js: 5ms, application-code: 22ms)
+ GET /incidents 200 in 25ms (next.js: 5ms, application-code: 21ms)
+ GET /dashboard 200 in 30ms (next.js: 7ms, application-code: 23ms)
+ GET /live-monitoring 200 in 31ms (next.js: 6ms, application-code: 25ms)
+ GET /incidents 200 in 28ms (next.js: 4ms, application-code: 24ms)
+ GET /analytics 200 in 37ms (next.js: 7ms, application-code: 30ms)
+✓ Compiled in 1194ms
+✓ Compiled in 0ms
+ GET /live-monitoring 200 in 560ms (next.js: 103ms, application-code: 458ms)
+ GET /analytics 200 in 556ms (next.js: 131ms, application-code: 425ms)
+ GET /incidents 200 in 104ms (next.js: 25ms, application-code: 78ms)
+ GET /live-monitoring 200 in 106ms (next.js: 62ms, application-code: 44ms)
+✓ Compiled in 31ms
+✓ Compiled in 61ms
+✓ Compiled in 36ms
+✓ Compiled in 88ms
+ GET /live-monitoring 200 in 37ms (next.js: 11ms, application-code: 26ms)
+ GET /analytics 200 in 42ms (next.js: 9ms, application-code: 32ms)
+ GET /live-monitoring 200 in 21ms (next.js: 4ms, application-code: 17ms)
+ GET /dashboard 200 in 76ms (next.js: 54ms, application-code: 22ms)
+ GET /analytics 200 in 40ms (next.js: 6ms, application-code: 34ms)
+ GET /reports 200 in 61ms (next.js: 20ms, application-code: 40ms)
+ GET /settings 200 in 54ms (next.js: 23ms, application-code: 31ms)
+ GET /settings 200 in 24ms (next.js: 5ms, application-code: 19ms)
+ GET /incidents 200 in 23ms (next.js: 5ms, application-code: 19ms)
+ GET /live-monitoring 200 in 18ms (next.js: 5ms, application-code: 13ms)
+✓ Compiled in 72ms
+✓ Compiled in 50ms
+⚠ Found a change in next.config.ts. Restarting the server to apply the changes...
+▲ Next.js 16.2.10 (Turbopack)
+- Local:         http://localhost:3001
+- Network:       http://10.95.67.35:3001
+✓ Ready in 327ms
+
+ GET /live-monitoring 200 in 1000ms (next.js: 736ms, application-code: 265ms)
+ GET /live-monitoring 200 in 249ms (next.js: 7ms, application-code: 242ms)
+ GET /incidents 200 in 144ms (next.js: 53ms, application-code: 92ms)
+ GET /live-monitoring 200 in 148ms (next.js: 11ms, application-code: 137ms)
