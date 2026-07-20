@@ -24,6 +24,22 @@ def init_db() -> None:
                 missing_ppe TEXT NOT NULL,
                 confidence REAL NOT NULL,
                 status TEXT NOT NULL,
+                compliance_score REAL,
+                risk_level TEXT,
+                recommendation TEXT,
+                image_path TEXT,
+                camera_id TEXT,
+                timestamp TEXT NOT NULL
+            )
+            """
+        )
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS zone_events (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                zone_name TEXT NOT NULL,
+                severity TEXT NOT NULL,
+                alert TEXT NOT NULL,
                 timestamp TEXT NOT NULL
             )
             """
@@ -36,10 +52,21 @@ def create_incident(payload: IncidentCreate) -> IncidentRead:
     with get_connection() as conn:
         cursor = conn.execute(
             """
-            INSERT INTO incidents (worker_id, missing_ppe, confidence, status, timestamp)
-            VALUES (?, ?, ?, ?, ?)
+            INSERT INTO incidents (worker_id, missing_ppe, confidence, status, compliance_score, risk_level, recommendation, image_path, camera_id, timestamp)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
-            (payload.worker_id, payload.missing_ppe, payload.confidence, payload.status, timestamp),
+            (
+                payload.worker_id,
+                payload.missing_ppe,
+                payload.confidence,
+                payload.status,
+                payload.compliance_score,
+                payload.risk_level,
+                payload.recommendation,
+                payload.image_path,
+                payload.camera_id,
+                timestamp,
+            ),
         )
         incident_id = cursor.lastrowid
         row = conn.execute(
@@ -70,6 +97,21 @@ def update_incident(incident_id: int, payload: IncidentUpdate) -> Optional[Incid
     if payload.status is not None:
         fields.append("status = ?")
         values.append(payload.status)
+    if payload.compliance_score is not None:
+        fields.append("compliance_score = ?")
+        values.append(payload.compliance_score)
+    if payload.risk_level is not None:
+        fields.append("risk_level = ?")
+        values.append(payload.risk_level)
+    if payload.recommendation is not None:
+        fields.append("recommendation = ?")
+        values.append(payload.recommendation)
+    if payload.image_path is not None:
+        fields.append("image_path = ?")
+        values.append(payload.image_path)
+    if payload.camera_id is not None:
+        fields.append("camera_id = ?")
+        values.append(payload.camera_id)
     if not fields:
         return None
     values.append(incident_id)
@@ -78,6 +120,17 @@ def update_incident(incident_id: int, payload: IncidentUpdate) -> Optional[Incid
         conn.commit()
         row = conn.execute("SELECT * FROM incidents WHERE id = ?", (incident_id,)).fetchone()
     return IncidentRead(**dict(row)) if row is not None else None
+
+
+def save_zone_event(alert: dict) -> dict:
+    timestamp = datetime.utcnow().isoformat()
+    with get_connection() as conn:
+        cursor = conn.execute(
+            "INSERT INTO zone_events (zone_name, severity, alert, timestamp) VALUES (?, ?, ?, ?)",
+            (alert["zone"], alert["severity"], alert["alert"], timestamp),
+        )
+        conn.commit()
+    return {"id": cursor.lastrowid, **alert, "timestamp": timestamp}
 
 
 def delete_incident(incident_id: int) -> bool:

@@ -3,6 +3,8 @@ import logging
 import os
 from typing import List, Optional
 
+from app.services.snapshot_service import SnapshotService
+
 import cv2
 import numpy as np
 from PIL import Image
@@ -17,6 +19,7 @@ class DetectionService:
     def __init__(self, model_path: str = "models/best.pt") -> None:
         self.model_path = model_path
         self._model: Optional[YOLO] = None
+        self.snapshot_service = SnapshotService()
 
     def get_model(self) -> YOLO:
         if self._model is None:
@@ -27,13 +30,14 @@ class DetectionService:
 
     def detect_image_bytes(self, image_bytes: bytes) -> List[dict]:
         try:
-            image = Image.open(io.BytesIO(image_bytes))
-            rgb_image = image.convert("RGB")
-            frame = np.array(rgb_image)
+            nparr = np.frombuffer(image_bytes, np.uint8)
+            frame = cv2.imdecode(nparr, cv2.IMREAD_COLOR)
+            if frame is None:
+                raise ValueError("cv2.imdecode failed to decode image")
             return self._run_inference(frame)
         except Exception as exc:
             logger.exception("Image inference failed")
-            raise ValueError("Unable to process the uploaded image") from exc
+            raise ValueError(f"Unable to process the uploaded image: {str(exc)}") from exc
 
     def detect_webcam_frame(self, source: int = 0) -> List[dict]:
         cap = cv2.VideoCapture(source)
@@ -50,10 +54,16 @@ class DetectionService:
 
     def _run_inference(self, frame: np.ndarray) -> List[dict]:
         model = self.get_model()
-        result = model(frame, stream=False, conf=0.35)[0]
+        results = model(frame, stream=False, conf=0.35)
         detections: List[dict] = []
-
+        
+        if not results or not hasattr(results[0], 'boxes') or results[0].boxes is None:
+            return detections
+            
+        result = results[0]
         for box in result.boxes:
+            if box.cls is None or box.conf is None or box.xyxy is None:
+                continue
             cls_id = int(box.cls[0])
             class_name = model.names[cls_id]
             confidence = float(box.conf[0])
@@ -66,10 +76,16 @@ class DetectionService:
                 }
             )
 
+        if detections and self.snapshot_service:
+            self.snapshot_service.save_snapshot(frame, prefix="detection")
+
         return detections
 
-    def build_response(self, detections: List[dict], source: str = "image") -> dict:
-        return {
+    def build_response(self, detections: List[dict], source: str = "image", compliance: Optional[dict] = None) -> dict:
+        response = {
             "source": source,
             "detections": detections,
         }
+        if compliance is not None:
+            response["compliance"] = compliance
+        return response
